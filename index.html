@@ -211,27 +211,26 @@
 
   /* ⭐ 土地公出場層：背景模糊與遮罩 */
   .landlord{
-    position:absolute;inset:-10px; /* 稍微超出螢幕邊緣，防止模糊邊緣漏白 */
+    position:absolute;inset:-10px;
     z-index:60;display:none;
     align-items:center;justify-content:center;
-    background: rgba(10, 5, 2, 0.6); /* 半透明暗色 */
-    backdrop-filter: blur(8px); /* 背景模糊 */
-    -webkit-backdrop-filter: blur(8px); /* Safari 兼容 */
+    background: rgba(10, 5, 2, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     transition: opacity 0.3s;
   }
   .landlord.show{display:flex;}
   
-  /* 土地公圖片容器（白底卡片） */
   .landlord-img-wrapper {
     position: relative;
     z-index: 2;
     width: min(75%, 280px);
-    background: #ffffff; /* 白底 */
-    padding: 12px; /* 白邊厚度 */
+    background: #ffffff;
+    padding: 12px;
     border-radius: 24px;
-    border: 3px solid #e8c15a; /* 金色邊框 */
+    border: 3px solid #e8c15a;
     box-shadow: 0 0 40px rgba(255, 220, 120, 0.9), 
-                0 20px 50px rgba(0,0,0,0.8); /* 強烈金色外發光 + 黑色陰影 */
+                0 20px 50px rgba(0,0,0,0.8);
     animation: landlordIn .8s cubic-bezier(.2,1.3,.4,1) forwards;
   }
   .landlord-img-wrapper.leaving {
@@ -241,7 +240,7 @@
   .landlord-img {
     width: 100%;
     height: auto;
-    border-radius: 12px; /* 圖片本身也稍微圓角，貼合白底 */
+    border-radius: 12px;
     display: block;
   }
 
@@ -255,7 +254,6 @@
     100%{opacity:0;transform:scale(.6) translateY(80px);}
   }
   
-  /* 背景光環 */
   .landlord-halo{
     position:absolute;left:50%;top:50%;
     width:min(94%, 340px);aspect-ratio:1;
@@ -270,7 +268,6 @@
     50%{opacity:1;transform:translate(-50%,-50%) scale(1.08);}
   }
   
-  /* 漂浮星星 */
   .landlord-deco{position:absolute;inset:0;pointer-events:none;z-index:3;}
   .landlord-deco span{
     position:absolute;font-size:24px;
@@ -331,7 +328,7 @@
   <section id="screen-intro" class="screen show">
     <div class="shrine"><span></span><span></span><span></span></div>
     <h1>鵝頸橋底<small>打小人</small></h1>
-    <p class="sub">男女版・順口口訣・請土地公・化寶</p>
+    <p class="sub">男女版・市井狠毒口訣・請土地公・化寶</p>
 
     <label class="field">
       <span>紙人名字（建議寫花名或代號）</span>
@@ -399,7 +396,6 @@
           </div>
           
           <div id="landlordWrapper" class="landlord-img-wrapper">
-            <!-- 已替換為你的 GitHub 永久連結 -->
             <img src="https://raw.githubusercontent.com/alexkong123/Villainhittingapp12345/refs/heads/main/aadega-I3smUHfygkJrOey8.avif" class="landlord-img" alt="土地公">
           </div>
         </div>
@@ -428,60 +424,195 @@
 
 <script>
 /* =========================================================
-   一、口訣資料庫
+   一、口訣資料庫（全面優化：市井、押韻、攻擊性強）
    ========================================================= */
 const PARTS = [
-  { key:'head', label:'頭', x:50, y:14, lines:['打你個小人頭，打到你成世冇出頭！','打你個小人頭，打到你頭昏腦脹唔識走！','打你個小人頭，等你有氣冇定透，日日去撞頭！'] },
-  { key:'brain', label:'腦', x:50, y:10, lines:['打你個小人腦，打到你成世都苦惱！'] },
-  { key:'forehead', label:'額', x:50, y:11, lines:['打你個小人額，打到你一世冇發達！'] },
-  { key:'face', label:'面', x:50, y:16, lines:['打你個小人面，打到你成世都犯賤！'] },
-  { key:'eye', label:'眼', x:43, y:14, lines:['打你隻小人眼，打到你成世都撞板！'] },
-  { key:'ear', label:'耳', x:33, y:15, lines:['打你隻小人耳，打到你做人冇大志！','打你隻小人耳，等你日日痾爛屎，敏屎用手指！'] },
-  { key:'nose', label:'鼻', x:50, y:18, lines:['打你個小人鼻，打到你索嘢無晒味！'] },
-  { key:'mouth', label:'口', x:50, y:21, lines:['打你個小人嘴，等你有嘴講唔到是非！','打你個小人口，打到你食親飯都嘔！','打你個小人口，打到你成日係咁嘔！','打你個小人嘴，打到你成世畀人隊！'] },
+  { key:'head', label:'頭', x:50, y:14, lines:[
+    '打你個小人頭，打到你有氣冇碇唞！',
+    '打你個死人頭，打到你成世都抬唔起頭！',
+    '打你個小人頭，打到你頭昏腦脹變豬頭！'
+  ]},
+  { key:'brain', label:'腦', x:50, y:10, lines:[
+    '打你個小人腦，打到你成世乜都無！',
+    '打你個小人腦，打到你白痴兼苦惱！'
+  ]},
+  { key:'forehead', label:'額', x:50, y:11, lines:[
+    '打你個小人額，打到你一世冇發達！'
+  ]},
+  { key:'face', label:'面', x:50, y:16, lines:[
+    '打你個小人面，打到你成世都犯賤！',
+    '打你個小人面，等你有面都冇處見！'
+  ]},
+  { key:'eye', label:'眼', x:43, y:14, lines:[
+    '打你隻小人眼，打到你成世都撞板！',
+    '打你隻小人眼，打到你生眼挑針兼盲眼！',
+    '打你隻小人眼，等你睇錯市輸身家！'
+  ]},
+  { key:'ear', label:'耳', x:33, y:15, lines:[
+    '打你隻小人耳，打到你做人冇大志！',
+    '打你隻小人耳，打到你耳鳴聽錯風！',
+    '打你隻小人耳，等你日日聽埋啲是非！'
+  ]},
+  { key:'nose', label:'鼻', x:50, y:18, lines:[
+    '打你個小人鼻，打到你索嘢無晒味！',
+    '打你個小人鼻，打到你鼻哥塌兼流鼻涕！'
+  ]},
+  { key:'mouth', label:'口', x:50, y:21, lines:[
+    '打你個小人嘴，等你有嘴講唔到是非！',
+    '打你個小人口，打到你食龍肉都嘔！',
+    '打你個小人嘴，打到你成世畀人隊！'
+  ]},
   { key:'tongue', label:'脷', x:50, y:23,
     lines:['打你條小人脷，等你講嘢冇人理！'],
-    femaleLines:['打你條小人脷，打到你要去做娼妓！'] },
-  { key:'teeth', label:'牙', x:50, y:20, lines:['打你排小人牙，打到你有飯唔識扒！'] },
-  { key:'cheek', label:'腮', x:60, y:19, lines:['打你個小人腮，打到你成世無飯開！'] },
-  { key:'palate', label:'腭', x:50, y:22, lines:['打你左右腭，打到你傷心又寂寞！'] },
-  { key:'throat', label:'喉', x:50, y:27, lines:['打你個小人喉，打到你一世冇自由！'] },
-  { key:'neck', label:'頸', x:50, y:30, lines:['打你條小人頸，打到你瞓到唔知醒！','打你條小人頸，打到你周身都性病！'] },
-  { key:'shoulder', label:'肩', x:34, y:35, lines:['打你個小人肩，打到你跑馬係咁先！'] },
-  { key:'heart', label:'心', x:50, y:37, lines:['打你個小人心，打到你良心唔夠秤！','打你個小人心，打到你成世都冇人真心！','打你個小人心，打到你去見葉利欽！'] },
+    femaleLines:['打你條小人脷，打到你要去做娼妓！'] 
+  },
+  { key:'teeth', label:'牙', x:50, y:20, lines:[
+    '打你排小人牙，打到你有飯唔識扒！',
+    '打你排小人牙，打到你牙痛兼甩牙！'
+  ]},
+  { key:'cheek', label:'腮', x:60, y:19, lines:[
+    '打你個小人腮，打到你成世無飯開！',
+    '打你個小人腮，打到你塊面腫過豬頭！'
+  ]},
+  { key:'palate', label:'腭', x:50, y:22, lines:[
+    '打你左右腭，打到你傷心又寂寞！'
+  ]},
+  { key:'throat', label:'喉', x:50, y:27, lines:[
+    '打你個小人喉，打到你一世冇自由！',
+    '打你個小人喉，打到你講嘢漏風兼狗咬！'
+  ]},
+  { key:'neck', label:'頸', x:50, y:30, lines:[
+    '打你條小人頸，打到你瞓到唔知醒！',
+    '打你條小人頸，打到你硬頸兼生大頸泡！'
+  ]},
+  { key:'shoulder', label:'肩', x:34, y:35, lines:[
+    '打你個小人肩，打到你跑馬係咁先！',
+    '打你個小人肩，打到你做嘢孭鑊兼壓扁！'
+  ]},
+  { key:'heart', label:'心', x:50, y:37, lines:[
+    '打你個小人心，打到你良心唔夠秤！',
+    '打你個小人心，打到你心口痛兼爆血管！',
+    '打你個小人心，打到你去見葉利欽！'
+  ]},
   { key:'chest', label:'胸', x:50, y:40,
     lines:['打你個小人胸，打到你頭暈兼中風！'],
-    femaleLines:['打你個小人胸，打到你成世無老公！'] },
-  { key:'lung', label:'肺', x:44, y:42, lines:['打你個小人肺，打到你冇錢交學費！'] },
-  { key:'liver', label:'肝', x:56, y:44, lines:['打你個小人肝，打到你成日心慌慌！'] },
-  { key:'stomach', label:'胃', x:50, y:46, lines:['打你個小人胃，打到你見人就要跪！'] },
-  { key:'belly', label:'肚', x:50, y:49, lines:['打你個小人肚，打到你飲水嘔白泡！','打你個小人肚，打到你肚痛走唔甩！'] },
-  { key:'intestine', label:'腸', x:50, y:52, lines:['打你條小人腸，打到你放屁特別響！'] },
-  { key:'spleen', label:'脾', x:44, y:55, lines:['打你個小人脾，打到你結婚即刻離！'] },
-  { key:'kidney', label:'腎', x:56, y:55, lines:['打你個小人腎，打到你今世行衰運！'] },
-  { key:'gallbladder', label:'膽', x:44, y:50, lines:['打你個小人膽，打到你隻眼唔識眨！'] },
-  { key:'waist', label:'腰', x:50, y:58, lines:['打你條小人腰，打到你聽日發高燒！'] },
-  { key:'bone', label:'骨', x:50, y:60, lines:['打你排小人骨，打到你成世俾人屈！','打你排骨，打到你成世俾人屈！'] },
-  { key:'back', label:'背脊', x:50, y:43, lines:['打你條背脊骨，打到你成世要行乞！'] },
-  { key:'hand', label:'手', x:28, y:44, lines:['打你隻小人手，打到你有手冇得郁！','打你隻小人手，打到你有錢唔識收！','打你隻小人手，打到你有嘢唔識偷！'] },
-  { key:'arm', label:'臂', x:24, y:40, lines:['打你左右臂，打到你骨到痺！'] },
-  { key:'bicep', label:'二頭肌', x:22, y:38, lines:['打你二頭肌，打到你生癩痢！'] },
-  { key:'thigh', label:'髀', x:41, y:64, lines:['打你隻小人髀，打到你結婚即刻離！','打你隻小人髀，打到你唔敢番屋企！'] },
-  { key:'knee', label:'膝頭', x:41, y:72, lines:['打你個膝頭髁，打到你成日係咁屙！'] },
-  { key:'leg', label:'腿', x:41, y:78, lines:['打你左右腿，打到你係咁流口水！'] },
-  { key:'foot', label:'腳', x:41, y:84, lines:['打你隻小人腳，打到你有鞋冇腳著！','打你隻小人腳，打到你無衫著！','打你隻小人腳，打到你有鞋唔識著！'] },
-  { key:'toe', label:'腳趾', x:41, y:92, lines:['打你隻小人腳趾，打到你踢親腳趾痛到喊！','打你十隻腳趾，等你行路步步都撞板！'] },
-  { key:'skin', label:'皮', x:50, y:62, lines:['打你層皮，打到你唔死就出奇！'] },
-  { key:'flesh', label:'肉', x:50, y:56, lines:['打你舊肉，打到你又中毒！'] },
-  { key:'esophagus', label:'食道', x:50, y:32, lines:['打你條食道，打到你炒股捉錯路！'] },
-  { key:'thyroid', label:'甲狀腺', x:50, y:29, lines:['打你條甲狀腺，打到你睇唔見！'] },
-  { key:'bronchus', label:'支氣管', x:50, y:34, lines:['打你條支氣管，打到你食飯打爛碗！'] },
-  { key:'brainNerve', label:'腦神經', x:50, y:8, lines:['打你條腦神經，打到你沽空係咁升！'] },
-  { key:'anus', label:'肛', x:50, y:54, lines:['打你個小人肛，打到你賭錢輸清光！'] },
+    femaleLines:['打你個小人胸，打到你成世無老公！'] 
+  },
+  { key:'lung', label:'肺', x:44, y:42, lines:[
+    '打你個小人肺，打到你冇錢交學費！',
+    '打你個小人肺，打到你咳到甩肺兼氣喘！'
+  ]},
+  { key:'liver', label:'肝', x:56, y:44, lines:[
+    '打你個小人肝，打到你成日心慌慌！',
+    '打你個小人肝，打到你面色變青兼爆肝！'
+  ]},
+  { key:'stomach', label:'胃', x:50, y:46, lines:[
+    '打你個小人胃，打到你見人就要跪！',
+    '打你個小人胃，打到你胃潰瘍兼嘔白泡！'
+  ]},
+  { key:'belly', label:'肚', x:50, y:49, lines:[
+    '打你個小人肚，打到你飲水嘔白泡！',
+    '打你個小人肚，打到你肚痛走唔甩！'
+  ]},
+  { key:'intestine', label:'腸', x:50, y:52, lines:[
+    '打你條小人腸，打到你放屁特別響！',
+    '打你條小人腸，打到你日日肚屙兼穿腸！'
+  ]},
+  { key:'spleen', label:'脾', x:44, y:55, lines:[
+    '打你個小人脾，打到你結婚即刻離！',
+    '打你個小人脾，打到你脾虛氣弱冇心機！'
+  ]},
+  { key:'kidney', label:'腎', x:56, y:55, lines:[
+    '打你個小人腎，打到你今世行衰運！',
+    '打你個小人腎，打到你腎虧兼冇晒精神！'
+  ]},
+  { key:'gallbladder', label:'膽', x:44, y:50, lines:[
+    '打你個小人膽，打到你隻眼唔識眨！',
+    '打你個小人膽，打到你生膽石兼破膽！'
+  ]},
+  { key:'waist', label:'腰', x:50, y:58, lines:[
+    '打你條小人腰，打到你聽日發高燒！',
+    '打你條小人腰，打到你閃親條腰成世痛！'
+  ]},
+  { key:'bone', label:'骨', x:50, y:60, lines:[
+    '打你排小人骨，打到你成世俾人屈！',
+    '打你排小人骨，打到你骨質疏鬆兼脆骨！'
+  ]},
+  { key:'back', label:'背脊', x:50, y:43, lines:[
+    '打你條背脊骨，打到你成世要行乞！',
+    '打你條背脊骨，打到你生背癰兼做乞兒！'
+  ]},
+  { key:'hand', label:'手', x:28, y:44, lines:[
+    '打你隻小人手，打到你有手冇得郁！',
+    '打你隻小人手，打到你有錢唔識收！',
+    '打你隻小人手，打到你雙手抽筋兼被炒！'
+  ]},
+  { key:'arm', label:'臂', x:24, y:40, lines:[
+    '打你左右臂，打到你骨到痺！',
+    '打你左右臂，打到你手軟兼無力！'
+  ]},
+  { key:'bicep', label:'二頭肌', x:22, y:38, lines:[
+    '打你二頭肌，打到你生癩痢！',
+    '打你二頭肌，打到你肌肉萎縮兼冇力！'
+  ]},
+  { key:'thigh', label:'髀', x:41, y:64, lines:[
+    '打你隻小人髀，打到你結婚即刻離！',
+    '打你隻小人髀，打到你行路都打交叉！',
+    '打你隻小人髀，打到你大髀抽筋兼仆街！'
+  ]},
+  { key:'knee', label:'膝頭', x:41, y:72, lines:[
+    '打你個膝頭髁，打到你成日係咁屙！',
+    '打你個膝頭哥，打到你跪地求饒兼痛到喊！'
+  ]},
+  { key:'leg', label:'腿', x:41, y:78, lines:[
+    '打你左右腿，打到你係咁流口水！',
+    '打你左右腿，打到你行路跛腳兼無力！'
+  ]},
+  { key:'foot', label:'腳', x:41, y:84, lines:[
+    '打你隻小人腳，打到你有鞋冇腳著！',
+    '打你隻小人腳，打到你仆街兼跛腳！',
+    '打你隻小人腳，打到你有鞋唔識著！'
+  ]},
+  { key:'toe', label:'腳趾', x:41, y:92, lines:[
+    '打你隻小人腳趾，打到你踢親腳趾痛到喊！',
+    '打你十隻腳趾，等你行路步步都撞板！'
+  ]},
+  { key:'skin', label:'皮', x:50, y:62, lines:[
+    '打你層皮，打到你唔死就出奇！',
+    '打你層皮，打到你生癩痢兼甩皮！'
+  ]},
+  { key:'flesh', label:'肉', x:50, y:56, lines:[
+    '打你舊肉，打到你又中毒！',
+    '打你舊肉，打到你生瘡兼爛肉！'
+  ]},
+  { key:'esophagus', label:'食道', x:50, y:32, lines:[
+    '打你條食道，打到你炒股捉錯路！',
+    '打你條食道，打到你食龍肉都冇味道！'
+  ]},
+  { key:'thyroid', label:'甲狀腺', x:50, y:29, lines:[
+    '打你條甲狀腺，打到你睇唔見！',
+    '打你條甲狀腺，打到你生大頸泡兼發癲！'
+  ]},
+  { key:'bronchus', label:'支氣管', x:50, y:34, lines:[
+    '打你條支氣管，打到你食飯打爛碗！',
+    '打你條支氣管，打到你咳到甩肺兼氣促！'
+  ]},
+  { key:'brainNerve', label:'腦神經', x:50, y:8, lines:[
+    '打你條腦神經，打到你沽空係咁升！',
+    '打你條腦神經，打到你神經失常兼黐線！'
+  ]},
+  { key:'anus', label:'肛', x:50, y:54, lines:[
+    '打你個小人肛，打到你賭錢輸清光！',
+    '打你個小人肛，打到你生痔瘡兼爆肛！'
+  ]},
   { key:'private', label:'下邊', x:50, y:63,
     lines:['打你嗰下邊，打到你成世都冇人憐！'],
-    maleLines:['打你嗰下邊，打到你絕後兼嘔電！'] },
-  { key:'wholeBody', label:'全身', x:50, y:50, lines:['打你成身舊小人肉，打到你成世行衰運！','打你個小人身，打到你全身都冇肉！'] },
+    maleLines:['打你嗰下邊，打到你絕後兼嘔電！'] 
+  },
+  { key:'wholeBody', label:'全身', x:50, y:50, lines:[
+    '打你成身舊小人肉，打到你成世行衰運！',
+    '打你個小人身，打到你全身都冇肉！'
+  ]},
 ];
 
 const ENGLISH_LINES = [
@@ -717,7 +848,7 @@ function speakWithCallback(text, onDone, { rate = 0.95, pitch = 0.85 } = {}){
       const end = () => { clearTimeout(safety); finish(); };
       u.onend = end;
       u.onerror = end;
-      safety = setTimeout(end, 10000); // 保險上限
+      safety = setTimeout(end, 10000);
       speechSynthesis.speak(u);
     }, 90);
   } catch(e){ setTimeout(finish, 3200); }
